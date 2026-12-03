@@ -108,6 +108,9 @@ a:hover { text-decoration-thickness: 2px; }
 .hero h1 { font: 600 clamp(42px, 7vw, 80px)/1.02 var(--serif); letter-spacing: -0.015em; margin: 0; max-width: 12ch; color: var(--cream); }
 .hero .lead { font-size: clamp(20px, 2.2vw, 23px); line-height: 1.5; color: var(--cream-muted); margin: 22px 0 0; max-width: 30em; }
 .soon { font: italic 400 20px/1.3 var(--serif); color: var(--gold); margin: 20px 0 0; }
+.get-row { margin: 18px 0 0; }
+.cover-band .get-row a.button { background: var(--cream); color: #1f2430; font-size: 20px; }
+.cover-band .get-row a.button:hover { background: #fff; }
 
 .booklet {
   position: relative;

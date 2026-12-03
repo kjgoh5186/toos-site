@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Toos — on Google Play and the App Store</title>
+<meta name="description" content="Download Toos, the food-discovery app for Malaysia. One link for Android and iPhone.">
+<meta name="theme-color" content="#2e6b4f">
+<link rel="canonical" href="https://toostheplace.com/get">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Toos">
+<meta property="og:title" content="Get Toos — collect the places worth the trip">
+<meta property="og:description" content="Restaurants, cafés and coffee shops in Malaysia, shared by real diners. Free on Android and iPhone.">
+<meta property="og:url" content="https://toostheplace.com/get">
+<meta property="og:image" content="https://toostheplace.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* The smart link. An Android phone goes straight to Google Play and an iPhone
+   or iPad to the App Store; everything else (a computer, or a phone we cannot
+   tell apart) stays here and sees both buttons and the QR code.
+
+   ?s=<name> says where the visitor came from (qr, facebook, shop …). Google
+   Play shows it in its acquisition report as the campaign source; the App
+   Store has no equivalent without a campaign token, so it is dropped there.
+   ?stay keeps a phone on this page, for looking at it. */
+var TOOS = (function () {
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.toostheplace.app';
+  var APPLE = 'https://apps.apple.com/app/id6836609924';
+  var q = new URLSearchParams(location.search);
+  var src = (q.get('s') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  var play = PLAY + (src ? '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=smartlink') : '');
+  var ua = navigator.userAgent || '';
+  var device = /Android/i.test(ua) ? 'android'
+    : (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios'
+    : 'other';
+  var going = !q.has('stay') && device !== 'other';
+  if (going) location.replace(device === 'android' ? play : APPLE);
+  return { play: play, apple: APPLE, device: device, going: going };
+})();
+</script>
+<style>
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  body > .cover-band:first-of-type { flex: 1 0 auto; }
+  .get .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 28px; padding-bottom: 64px; }
+  @media (min-width: 900px) { .get .wrap { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; padding-top: 48px; padding-bottom: 88px; } }
+  .get h1 { font: 600 clamp(42px, 7vw, 76px)/1.02 var(--serif); letter-spacing: -0.015em; margin: 0; max-width: 12ch; color: var(--cream); }
+  .get .lead { font-size: clamp(20px, 2.2vw, 23px); line-height: 1.5; color: var(--cream-muted); margin: 22px 0 0; max-width: 30em; }
+  .get .going { font: italic 400 20px/1.3 var(--serif); color: var(--gold); margin: 20px 0 0; }
+  .stores { display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .store { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 9px 22px 9px 18px; background: var(--cream); color: #1f2430; text-decoration: none; border-radius: 8px; border: 2px solid var(--gold); }
+  .cover-band a.store { color: #1f2430; }
+  .store:hover { background: #fff; }
+  .store svg { width: 26px; height: 26px; flex: none; }
+  .store span { display: flex; flex-direction: column; line-height: 1.15; }
+  .store small { font-size: 14px; color: #4b5462; }
+  .store b { font-size: 21px; font-weight: 700; }
+  .store.mine { box-shadow: 0 0 0 3px rgba(242, 220, 142, 0.45); }
+  .badge-note { color: var(--cream-muted); margin: 26px 0 0; max-width: 30em; font-size: 18px; line-height: 1.5; }
+  .badge-note b { color: var(--gold); font-weight: 600; }
+  .qr { margin: 0; justify-self: center; background: #fff; color: #1f2430; border-radius: 10px; padding: 18px 18px 14px; width: min(100%, 300px); text-align: center; box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.6); }
+  .qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .qr figcaption { font: 600 19px/1.3 var(--serif); margin-top: 6px; }
+  .qr figcaption small { display: block; font-weight: 400; font-size: 16px; color: #4b5462; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="cover-band">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html"><svg class="mark" viewBox="14 14 80 80" aria-hidden="true"><circle cx="54" cy="54" r="40" fill="#2e6b4f"/><g fill="#fff"><path fill-rule="evenodd" d="M54,34 a20,20 0 1,0 0.01,0 z M54,40 a14,14 0 1,1 -0.01,0 z"/><path d="M54,45 a9,9 0 1,0 0.01,0 z"/><path d="M26.1,36 L26.1,46 A4,4 0 0 0 34.1,46 L34.1,36 L32.5,36 L32.5,44 L30.9,44 L30.9,36 L29.3,36 L29.3,44 L27.7,44 L27.7,36 Z M29.1,49 L31.1,49 L31.1,70 L29.1,70 Z"/><path d="M75.2,36 C79.7,38 80.2,47 79.2,54 L77.4,54 L77.4,70 L75.2,70 Z"/></g></svg>Toos</a>
+      <nav class="topnav" aria-label="Main">
+        <a href="index.html">About Toos</a>
+        <a href="privacy.html">Privacy policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="get">
+    <div class="wrap">
+      <div>
+        <h1>Get Toos</h1>
+        <p class="lead">Restaurants, cafés and coffee shops in Malaysia, shared by real diners. Free, with no ads and no tracking.</p>
+        <p class="going" id="going" hidden aria-live="polite"></p>
+        <ul class="stores">
+          <li><a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.toostheplace.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2e6b4f" d="M4 2.6v18.8c0 .5.5.8.9.5l15.6-9.4c.4-.2.4-.8 0-1L4.9 2.1C4.5 1.8 4 2.1 4 2.6z"/></svg><span><small>Android</small><b>Google Play</b></span></a></li>
+          <li><a class="store" id="apple" href="https://apps.apple.com/app/id6836609924"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="1.5" width="12" height="21" rx="2.6" fill="none" stroke="#2e6b4f" stroke-width="2"/><circle cx="12" cy="18.6" r="1.2" fill="#2e6b4f"/></svg><span><small>iPhone and iPad</small><b>App Store</b></span></a></li>
+        </ul>
+        <p class="badge-note">The first 100 members to post a review earn a numbered <b>Founding Foodie</b> badge.</p>
+      </div>
+      <figure class="qr">
+        <img src="qr-get.svg" width="300" height="300" alt="QR code for toostheplace.com/get">
+        <figcaption>Scan with your phone camera<small>toostheplace.com/get</small></figcaption>
+      </figure>
+    </div>
+  </main>
+</div>
+
+<footer class="foot cover-band">
+  <div class="wrap">
+    <p>© 2026 Toos The Place Store.</p>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a></nav>
+  </div>
+</footer>
+<script>
+(function () {
+  document.getElementById('play').href = TOOS.play;
+  document.getElementById('apple').href = TOOS.apple;
+  var mine = TOOS.device === 'android' ? 'play' : TOOS.device === 'ios' ? 'apple' : null;
+  if (mine) document.getElementById(mine).classList.add('mine');
+  if (TOOS.going) {
+    var p = document.getElementById('going');
+    p.textContent = TOOS.device === 'android' ? 'Opening Google Play. If nothing happens, tap the button below.' : 'Opening the App Store. If nothing happens, tap the button below.';
+    p.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
