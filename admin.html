@@ -144,7 +144,7 @@
   var ICONS = ["trophy", "star", "flag", "heart", "sparkle"];
   var TABS = [
     ["dashboard", "Dashboard"], ["moderation", "Moderation"], ["members", "Members"], ["listings", "Listings"],
-    ["reviews", "Reviews"], ["badges", "Badges"], ["audit", "Audit"], ["admins", "Admins"],
+    ["reviews", "Reviews"], ["badges", "Badges"], ["features", "Features"], ["audit", "Audit"], ["admins", "Admins"],
   ];
   var panel = document.getElementById("panel");
 
@@ -278,7 +278,7 @@
   var state = { email: "", fixed: false, tab: "dashboard", message: null, open: 0,
     stats: null, moderation: null, members: Object.assign(paged(), { selected: null, detail: null }),
     listings: paged(), reviews: paged(), audit: paged(),
-    badges: null, holders: {}, editing: null, admins: null };
+    badges: null, holders: {}, editing: null, admins: null, features: null };
 
   function start() {
     panel.replaceChildren(el("p", { className: "state", text: "Checking your account…" }));
@@ -322,6 +322,7 @@
     if (t === "moderation") return call({ op: "moderation.list" }).then(function (res) { if (!res.ok) return flash(res.error, true); state.moderation = res.data; render(); });
     if (t === "members") return listMembers();
     if (t === "badges") return call({ op: "badges.list" }).then(function (res) { if (!res.ok) return flash(res.error, true); state.badges = res.data; render(); });
+    if (t === "features") return call({ op: "features.list" }).then(function (res) { if (!res.ok) return flash(res.error, true); state.features = res.data; render(); });
     if (t === "listings") return loadListings();
     if (t === "reviews") return loadReviews();
     if (t === "audit") return loadAudit();
@@ -345,7 +346,7 @@
     var parts = [header, nav];
     if (state.message) parts.push(el("p", { className: state.message.error ? "error" : "ok", text: state.message.text }));
     var views = { dashboard: dashboardView, moderation: moderationView, members: membersView, listings: listingsView,
-      reviews: reviewsView, badges: badgesView, audit: auditView, admins: adminsView };
+      reviews: reviewsView, badges: badgesView, features: featuresView, audit: auditView, admins: adminsView };
     parts = parts.concat(views[state.tab]());
     panel.replaceChildren.apply(panel, parts);
   }
@@ -1031,6 +1032,22 @@
     return out;
   }
   function loadAudit() { return loadPage(state.audit, "audit.list"); }
+
+  // ── features ───────────────────────────────────────────────────────────────
+  // Switches the phone app reads when it starts. Turning one off hides the
+  // feature in every copy of the app the next time it is opened — no release.
+  function featuresView() {
+    var out = [el("h2", { text: "Features" }), el("p", { className: "state", text: "Parts of the app you can show or hide without a new release. A change reaches each phone the next time the app is opened." })];
+    if (!state.features) return out.concat([el("p", { className: "state", text: "Loading…" })]);
+    out.push(table(["Feature", "Status", "Last changed", ""], state.features.map(function (f) {
+      var changed = f.updated_at ? fmtTime(f.updated_at) + (f.updated_by ? " · " + f.updated_by : "") : "";
+      return el("tr", {}, [el("td", { text: f.label }), el("td", {}, [el("span", { className: "pill " + (f.on ? "on" : "off"), text: f.on ? "on" : "off" })]), el("td", { text: changed }),
+        el("td", {}, [armed(f.on ? "Turn off" : "Turn on", f.on ? "Really hide it?" : "Really show it?", function () {
+          call({ op: "features.set", key: f.key, on: !f.on }).then(function (res) { if (!res.ok) return flash(res.error, true); flash(f.label + " is now " + (res.data.on ? "on" : "off") + "."); loadTab(); });
+        }, f.on)])]);
+    })));
+    return out;
+  }
 
   // ── admins ─────────────────────────────────────────────────────────────────
   function adminsView() {
